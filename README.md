@@ -1,5 +1,7 @@
 # Academic Writing & Research Skills for AI Agents
 
+[![CI](https://github.com/bagaspng/kti-agent-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/bagaspng/kti-agent-skills/actions/workflows/ci.yml)
+
 Koleksi **AI Agent Skills** siap pakai untuk membantu penyusunan, penyuntingan kaidah bahasa Indonesia (EYD V & KBBI), pemformatan dokumen `.docx`, verifikasi rujukan ilmiah, audit integritas klaim, hingga simulasi tanya-jawab sidang Karya Tulis Ilmiah (Skripsi, Tesis, Proposal, Laporan KP, dan Artikel Jurnal).
 
 Repositori ini dirancang sebagai **ekosistem modular**: saat ini tersedia paket implementasi awal untuk **Universitas Lampung (Panduan KTI Unila 2020 & S1 Teknik Informatika FT Unila)** serta modul riset/sidang umum, dan disiapkan untuk dikembangkan lebih lanjut mencakup **panduan khusus antar-fakultas maupun antar-kampus**.
