@@ -108,6 +108,34 @@ class FormatUnila(unittest.TestCase):
         self.assertNotIn("Traceback", r.stderr)
 
 
+class Templat(unittest.TestCase):
+    """Templat yang dihasilkan harus langsung patuh Panduan Unila 2020."""
+
+    def test_setiap_jenis_templat_lolos_tanpa_temuan_kritis(self):
+        import re
+        with tempfile.TemporaryDirectory() as t:
+            for jenis, jumlah_bab in (("skripsi", 5), ("proposal", 3), ("kp", 4)):
+                out = Path(t) / f"{jenis}.docx"
+                r = run(KTI / "buat_templat.py", "--jenis", jenis, "-o", out)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                d = docx.Document(out)
+                bab = [p.text for p in d.paragraphs if p.style.name == "Heading 1" and p.text.startswith("BAB ")]
+                self.assertEqual(len(bab), jumlah_bab, bab)
+                self.assertGreaterEqual(len(d.sections), 4)
+                for s in d.sections:
+                    self.assertAlmostEqual(s.left_margin.cm, 4.0, places=1)
+                cek = run(KTI / "periksa.py", "--unila", out)
+                self.assertIsNone(re.search(r"\[\S+ K\]", cek.stdout + cek.stderr), cek.stdout)
+
+    def test_urutan_subbab_bab_iii_sesuai_profil_ti(self):
+        with tempfile.TemporaryDirectory() as t:
+            out = Path(t) / "s.docx"
+            run(KTI / "buat_templat.py", "-o", out)
+            h2 = [p.text for p in docx.Document(out).paragraphs if p.style.name == "Heading 2" and p.text.startswith("3.")]
+            self.assertEqual([x.split(" ", 1)[0] for x in h2], ["3.1", "3.2", "3.3", "3.4", "3.5"])
+            self.assertTrue(h2[0].endswith("Alur Penelitian"))
+
+
 class Pemeriksa(unittest.TestCase):
     def test_uji_mandiri_periksa(self):
         r = run(KTI / "periksa.py", "--tes")
