@@ -54,15 +54,15 @@ Skrip instalasi menyalin folder di `skills/` ke direktori konfigurasi agen (`.ge
 
 **Windows (PowerShell):**
 ```powershell
-git clone https://github.com/<username>/<nama-repo>.git
-cd <nama-repo>
+git clone https://github.com/bagaspng/kti-agent-skills.git
+cd kti-agent-skills
 .\install.ps1
 ```
 
 **Linux / macOS (Bash):**
 ```bash
-git clone https://github.com/<username>/<nama-repo>.git
-cd <nama-repo>
+git clone https://github.com/bagaspng/kti-agent-skills.git
+cd kti-agent-skills
 chmod +x install.sh && ./install.sh
 ```
 
