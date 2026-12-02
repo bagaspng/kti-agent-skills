@@ -116,6 +116,9 @@ python skills/panduan-kti-unila/scripts/periksa.py --banding backup/draft_skrips
 # 3. Format .docx sesuai Unila 2020 + auto-italic istilah asing + arsip versi lama + update TOC Word
 python skills/panduan-kti-unila/scripts/format_unila_docx.py draft_skripsi_p1.docx --bump-version --auto-italic --sync-toc
 
+# 3b. Buat templat kosong berformat Unila (skripsi | proposal | kp); contoh siap pakai ada di templates/
+python skills/panduan-kti-unila/scripts/buat_templat.py --jenis skripsi -o draft_skripsi_p1.docx
+
 # 4. Cek keaslian rujukan dan cetak entri daftar pustaka bergaya IEEE
 python skills/panduan-kti-unila/scripts/openalex.py rujukan 10.1109/ACCESS.2022.3168684 --gaya ieee
 
