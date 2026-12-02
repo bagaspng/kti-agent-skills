@@ -9,7 +9,8 @@
       "skills": [
         "skills/panduan-kti-unila",
         "skills/riset-dan-sidang-ilmiah"
-      ]
+      ],
+      "license": "MIXED (MIT + CC-BY-NC-4.0, lihat LICENSE)"
     }
   ]
 }

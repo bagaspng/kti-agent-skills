@@ -2,9 +2,13 @@
   "name": "unila-academic-skills",
   "version": "1.0.0",
   "description": "Paket AI Agent Skills untuk penulisan, pemformatan DOCX Panduan KTI Unila 2020, penyuntingan EYD V/KBBI, audit integritas klaim ilmiah, dan simulasi sidang skripsi/jurnal.",
-  "license": "MIT",
+  "license": "MIXED (lihat LICENSE): panduan-kti-unila = MIT; riset-dan-sidang-ilmiah = CC-BY-NC-4.0",
   "skills": [
     "skills/panduan-kti-unila",
     "skills/riset-dan-sidang-ilmiah"
-  ]
+  ],
+  "licenses": {
+    "skills/panduan-kti-unila": "MIT",
+    "skills/riset-dan-sidang-ilmiah": "CC-BY-NC-4.0"
+  }
 }
