@@ -50,7 +50,7 @@ flowchart LR
 
 ### Opsi 1 — Instalasi Otomatis ke Seluruh AI Agent
 
-Skrip instalasi akan menyalin folder di `skills/` ke direktori konfigurasi agen (`.gemini/`, `.agents/`, dan `.claude/`).
+Skrip instalasi menyalin folder di `skills/` ke direktori konfigurasi agen (`.gemini/`, `.agents/`, `.claude/`, dan `.codex/` bila ada). Skrip bertanya dulu sebelum menimpa skill yang sudah terpasang; gunakan `-Force` untuk menimpa tanpa bertanya, atau `-Only claude,codex` untuk memilih agen.
 
 **Windows (PowerShell):**
 ```powershell
@@ -153,6 +153,20 @@ Jika Anda ingin menambahkan panduan untuk fakultas/kampus lain:
 
 ---
 
+## Pengembangan & Pengujian
+
+`skills/` adalah satu-satunya sumber. Setelah mengubah isinya:
+
+```powershell
+.uild.ps1            # perbarui .agents/skills dan dist/*.skill
+.uild.ps1 -Check     # hanya periksa (kode keluar 1 bila ada yang usang)
+python tests/test_skills.py   # butuh: pip install python-docx
+```
+
+Uji `--sync-toc` (Word COM) tidak diotomatiskan karena butuh Microsoft Word terpasang.
+
+---
+
 ## Struktur Repositori
 
 ```text
@@ -167,9 +181,11 @@ Jika Anda ingin menambahkan panduan untuk fakultas/kampus lain:
 │       ├── SKILL.md
 │       ├── references/                 # Mode 1 s.d. Mode 4
 │       └── scripts/                    # scan_korpus_pdf.py, audit_klaim_docx.py, verifikasi_4indeks.py
-├── .agents/skills/                     # Mirror Universal Agent Skill untuk deteksi otomatis workspace
+├── .agents/skills/                     # Mirror otomatis (dibuat build.ps1, jangan diedit manual)
 ├── .claude-plugin/                     # Manifest plugin & marketplace
-├── dist/                               # Arsip paket .skill siap impor manual
+├── dist/                               # Arsip paket .skill (dibuat build.ps1)
+├── build.ps1                           # Sinkronkan .agents/ dan dist/ dari skills/ (-Check untuk CI)
+├── tests/test_skills.py                # Uji otomatis: format DOCX, pemeriksa, audit klaim, cermin & dist
 ├── install.ps1                         # Skrip instalasi otomatis (Windows PowerShell)
 ├── install.sh                          # Skrip instalasi otomatis (Linux / macOS)
 ├── LICENSE                             # Lisensi MIT & pemberitahuan atribusi pihak ketiga
