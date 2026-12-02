@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pasang dependensi uji
+        run: python -m pip install python-docx
+      - name: Periksa cermin .agents/ dan dist/ tidak usang
+        shell: pwsh
+        run: ./build.ps1 -Check
+      - name: Jalankan uji otomatis
+        run: python tests/test_skills.py
