@@ -4,3 +4,6 @@
 *.skill binary
 *.docx binary
 *.pdf binary
+skills/** text eol=lf
+.agents/** text eol=lf
+tests/** text eol=lf
