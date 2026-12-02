@@ -105,3 +105,7 @@ Muat berkas di bawah ini hanya ketika masalah terkait ditemukan saat menulis ata
      `python scripts/format_unila_docx.py draft_skripsi_p1.docx --bump-version --auto-italic --sync-toc`
    - Format di tempat tanpa menaikkan nomor versi:
      `python scripts/format_unila_docx.py draft_skripsi_p1.docx --auto-italic --sync-toc`
+4. **Membuat Templat Kosong (`scripts/buat_templat.py`)**:
+   - Hasilkan kerangka naskah berformat Unila (sampul, lembar pengesahan, abstrak, daftar isi, Bab I-V, daftar pustaka, lampiran) dengan petunjuk `[ISI: ...]` dan `[PERLU DATA: ...]`:
+     `python scripts/buat_templat.py -o draft_skripsi_p1.docx` (opsi `--jenis proposal` untuk Bab I-III, `--jenis kp` untuk Bab I-IV).
+   - Templat hanya berisi kerangka. Jangan mengisi lembar pengesahan atau data tanpa bukti nyata dari pengguna.
